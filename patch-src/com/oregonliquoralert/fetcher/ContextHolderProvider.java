@@ -4,8 +4,18 @@ import android.content.ContentProvider;
 import android.content.ContentValues;
 import android.database.Cursor;
 import android.net.Uri;
+import android.os.ParcelFileDescriptor;
 
-/** Runs at app start and gives SiteFetcher its application context. */
+import com.oregonliquoralert.support.UpdateCheck;
+
+import java.io.File;
+import java.io.FileNotFoundException;
+
+/**
+ * Runs at app start and gives SiteFetcher its application context.
+ * It also serves the downloaded update APK to the installer, because Android
+ * does not accept a plain file path for installs any more.
+ */
 public final class ContextHolderProvider extends ContentProvider {
 
     @Override
@@ -21,7 +31,13 @@ public final class ContextHolderProvider extends ContentProvider {
 
     @Override
     public String getType(Uri uri) {
-        return null;
+        return "application/vnd.android.package-archive";
+    }
+
+    @Override
+    public ParcelFileDescriptor openFile(Uri uri, String mode) throws FileNotFoundException {
+        File file = UpdateCheck.updateFile(getContext());
+        return ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY);
     }
 
     @Override

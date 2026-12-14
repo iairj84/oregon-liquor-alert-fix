@@ -28,6 +28,11 @@ were already there. Only the broken parts are changed.
   standard: unlimited bottles, favourite stores, notification filter,
   individual hiding, multi-location and store blacklisting. The "PRO" badge and
   the Pro status card in Settings are gone.
+- **Check status.** Every scan records its result. The app shows the last good
+  read at start, and warns when data is old or three checks in a row failed.
+- **Update check.** At start, at most every 6 hours, the app reads the newest
+  release of this repo and offers the APK. The downloaded file is checked
+  against the app's own signing certificate before the installer sees it.
 
 ## Install
 
@@ -56,6 +61,12 @@ ANDROID_SDK=/path/to/sdk KS_PASS=yourpassword ./build_patch.sh
 
 The output is `build/patched-signed.apk`.
 
+To publish a build, raise `versionCode` and `versionName` in
+`src-apktool/apktool.yml`, then use a release tag of the form
+`v<versionCode>-<anything>`, for example `v5-1.0.4-fix2`. The app compares the
+number in that tag with its own version code, so a higher number is offered as
+an update.
+
 ## Where the changes are
 
 | Path | What it is |
@@ -63,6 +74,7 @@ The output is `build/patched-signed.apk`.
 | `patch-src/com/oregonliquoralert/fetcher/SiteFetcher.java` | WebView fetch and table parse |
 | `patch-src/com/oregonliquoralert/fetcher/ContextHolderProvider.java` | gives the fetcher the app context |
 | `patch-stubs/` | compile-only stand-ins for app classes |
+| `patch-src/com/oregonliquoralert/support/` | check status, update check, start hook |
 | `patch_app.py` | rewrites the smali method and the manifest |
 | `build_patch.sh` | compile, dex, rebuild, align, sign |
 | `src-apktool/` | decompiled app (apktool), with the patch applied |

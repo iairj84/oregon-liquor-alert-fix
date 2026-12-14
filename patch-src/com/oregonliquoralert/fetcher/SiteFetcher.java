@@ -9,6 +9,8 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
+import com.oregonliquoralert.support.ScanStatus;
+
 import org.json.JSONTokener;
 
 import java.util.ArrayList;
@@ -64,30 +66,41 @@ public final class SiteFetcher {
         String product = (keyword == null || keyword.length() == 0) ? itemCode : keyword;
         if (product == null) product = "";
         String location = (zip == null || zip.length() == 0) ? "97201" : zip;
+        ScanStatus.started(appContext);
+        String failure = null;
         synchronized (SiteFetcher.class) {
             try {
                 ensureWebView();
                 openSearchPage();
                 if (!submitSearch(product, location, radius)) {
-                    Log.w(TAG, "search did not load");
-                    return results;
-                }
-                String html = readHtml();
-                if (html != null && html.contains("action=select")) {
-                    if (!openProduct(itemCode)) {
-                        Log.w(TAG, "could not open the product row for " + product);
-                        return results;
-                    }
-                    html = readHtml();
+                    failure = "the search page did not load";
                 } else {
-                    Log.d(TAG, "search page is already the product page (miles marks: "
-                            + countOf(html, "Miles") + ")");
+                    String html = readHtml();
+                    if (html != null && html.contains("action=select")) {
+                        if (!openProduct(itemCode)) {
+                            failure = "the product page did not open";
+                        } else {
+                            html = readHtml();
+                        }
+                    } else {
+                        Log.d(TAG, "search page is already the product page (miles marks: "
+                                + countOf(html, "Miles") + ")");
+                    }
+                    if (failure == null) {
+                        results = parse(html, product);
+                        Log.d(TAG, "store rows: " + results.size());
+                    }
                 }
-                results = parse(html, product);
-                Log.d(TAG, "store rows: " + results.size());
             } catch (Throwable t) {
+                failure = String.valueOf(t);
                 Log.e(TAG, "fetch failed", t);
             }
+        }
+        if (failure == null) {
+            ScanStatus.success(appContext, results.size());
+        } else {
+            Log.w(TAG, "check failed: " + failure);
+            ScanStatus.failed(appContext, failure);
         }
         return results;
     }

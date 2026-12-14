@@ -6,6 +6,9 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 SMALI = ROOT / "src-apktool" / "smali" / "e7" / "d.smali"
 MANIFEST = ROOT / "src-apktool" / "AndroidManifest.xml"
+MAIN_ACTIVITY = ROOT / "src-apktool" / "smali" / "com" / "oregonliquoralert" / "MainActivity.smali"
+
+START_HOOK = "    invoke-static {p0}, Lcom/oregonliquoralert/support/AppStart;->onCreate(Landroid/app/Activity;)V"
 
 NEW_B = """.method public static b(Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;)Ljava/util/List;
     .locals 2
@@ -78,7 +81,40 @@ def main():
             raise SystemExit("manifest marker not found")
         manifest = manifest.replace(marker, addition + marker, 1)
         print("added context provider")
+
+    if "android.permission.REQUEST_INSTALL_PACKAGES" not in manifest:
+        perm_marker = '    <uses-permission android:name="android.permission.INTERNET"/>'
+        if perm_marker not in manifest:
+            raise SystemExit("permission marker not found")
+        manifest = manifest.replace(
+            perm_marker,
+            "    <uses-permission android:name=\"android.permission.REQUEST_INSTALL_PACKAGES\"/>\n"
+            + perm_marker,
+            1,
+        )
+        print("added install permission")
+
+    if 'android:authorities="com.oregonliquoralert.fetcher"' in manifest and "grantUriPermissions" not in manifest:
+        manifest = manifest.replace(
+            '<provider android:authorities="com.oregonliquoralert.fetcher"',
+            '<provider android:authorities="com.oregonliquoralert.fetcher" '
+            'android:grantUriPermissions="true"',
+            1,
+        )
+        print("provider can hand out the update file")
+
     MANIFEST.write_text(manifest, encoding="utf-8")
+
+    activity = MAIN_ACTIVITY.read_text(encoding="utf-8")
+    if "com/oregonliquoralert/support/AppStart;" in activity:
+        print("start hook already present")
+    else:
+        anchor = "    invoke-super {p0, p1}, Landroidx/activity/l;->onCreate(Landroid/os/Bundle;)V"
+        if anchor not in activity:
+            raise SystemExit("MainActivity.onCreate anchor not found")
+        activity = activity.replace(anchor, anchor + "\n\n" + START_HOOK, 1)
+        MAIN_ACTIVITY.write_text(activity, encoding="utf-8")
+        print("added start hook")
 
 
 if __name__ == "__main__":

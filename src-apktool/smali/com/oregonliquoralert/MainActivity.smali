@@ -115,6 +115,8 @@
 
     invoke-super {p0, p1}, Landroidx/activity/l;->onCreate(Landroid/os/Bundle;)V
 
+    invoke-static {p0}, Lcom/oregonliquoralert/support/AppStart;->onCreate(Landroid/app/Activity;)V
+
     new-instance p1, Landroid/app/NotificationChannel;
 
     const-string v0, "liquor_alerts"

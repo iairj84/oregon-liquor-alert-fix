@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="35" android:compileSdkVersionCodename="15" package="com.oregonliquoralert" platformBuildVersionCode="35" platformBuildVersionName="15">
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
@@ -33,7 +34,7 @@
             <meta-data android:name="androidx.lifecycle.ProcessLifecycleInitializer" android:value="androidx.startup"/>
             <meta-data android:name="androidx.profileinstaller.ProfileInstallerInitializer" android:value="androidx.startup"/>
         </provider>
-        <provider android:authorities="com.oregonliquoralert.fetcher" android:exported="false" android:name="com.oregonliquoralert.fetcher.ContextHolderProvider"/>
+        <provider android:authorities="com.oregonliquoralert.fetcher" android:grantUriPermissions="true" android:exported="false" android:name="com.oregonliquoralert.fetcher.ContextHolderProvider"/>
         <receiver android:exported="true" android:name="com.oregonliquoralert.worker.BootReceiver">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED"/>
