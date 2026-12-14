@@ -26,6 +26,7 @@ public final class AppStart {
             });
             UpdateCheck.resumePendingInstall(activity);
             UpdateCheck.maybeCheck(activity);
+            ProductRefresh.maybeRefresh(activity);
         } catch (Throwable ignored) {
         }
     }

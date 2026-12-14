@@ -28,6 +28,13 @@ were already there. Only the broken parts are changed.
   standard: unlimited bottles, favourite stores, notification filter,
   individual hiding, multi-location and store blacklisting. The "PRO" badge and
   the Pro status card in Settings are gone.
+- **Current bottle list.** The app no longer relies on the copy inside the
+  APK. At start, when the saved list is more than 7 days old, it downloads the
+  OLCC monthly price list
+  (`olcc.state.or.us/pdfs/NumericPriceListCurrentMonth.csv`), converts it to
+  the tab format the app reads, saves it in the app's files folder and fills
+  the `products` table. Without a network it keeps using the last saved list,
+  and on a fresh install the bundled `assets/products.csv`.
 - **Check status.** Every scan records its result. The app shows the last good
   read at start, and warns when data is old or three checks in a row failed.
 - **Update check.** At start, at most every 6 hours, the app reads the newest
@@ -74,7 +81,7 @@ an update.
 | `patch-src/com/oregonliquoralert/fetcher/SiteFetcher.java` | WebView fetch and table parse |
 | `patch-src/com/oregonliquoralert/fetcher/ContextHolderProvider.java` | gives the fetcher the app context |
 | `patch-stubs/` | compile-only stand-ins for app classes |
-| `patch-src/com/oregonliquoralert/support/` | check status, update check, start hook |
+| `patch-src/com/oregonliquoralert/support/` | check status, update check, bottle list refresh, start hook |
 | `patch_app.py` | rewrites the smali method and the manifest |
 | `build_patch.sh` | compile, dex, rebuild, align, sign |
 | `src-apktool/` | decompiled app (apktool), with the patch applied |

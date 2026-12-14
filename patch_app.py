@@ -7,6 +7,7 @@ ROOT = Path(__file__).parent
 SMALI = ROOT / "src-apktool" / "smali" / "e7" / "d.smali"
 MANIFEST = ROOT / "src-apktool" / "AndroidManifest.xml"
 MAIN_ACTIVITY = ROOT / "src-apktool" / "smali" / "com" / "oregonliquoralert" / "MainActivity.smali"
+PRODUCT_VIEW_MODEL = ROOT / "src-apktool" / "smali" / "c7" / "q.smali"
 
 START_HOOK = "    invoke-static {p0}, Lcom/oregonliquoralert/support/AppStart;->onCreate(Landroid/app/Activity;)V"
 
@@ -51,6 +52,36 @@ def replace_method(text, signature, new_body):
         raise SystemExit("end not found for: " + signature)
     end += len("\n.end method")
     return text[:start] + new_body + text[end:]
+
+
+ASSET_OPEN = re.compile(
+    r"invoke-virtual \{v11\}, Landroid/content/Context;->getAssets\(\)Landroid/content/res/AssetManager;"
+    r"\s*move-result-object v0"
+    r"\s*invoke-virtual \{v0, v15\}, Landroid/content/res/AssetManager;->open\(Ljava/lang/String;\)Ljava/io/InputStream;"
+    r"\s*move-result-object v0"
+)
+
+LOCAL_OPEN = (
+    "invoke-static {v11}, Lcom/oregonliquoralert/support/ProductRefresh;->open"
+    "(Landroid/content/Context;)Ljava/io/InputStream;\n\n    move-result-object v0"
+)
+
+
+def patch_product_import():
+    """Read the refreshed bottle list from app storage, not only from the APK."""
+    text = PRODUCT_VIEW_MODEL.read_text(encoding="utf-8")
+    if "ProductRefresh;->open" in text:
+        print("bottle list import already patched")
+        return
+    text, count = ASSET_OPEN.subn(LOCAL_OPEN, text)
+    if count != 3:
+        raise SystemExit("expected 3 asset open blocks, found %d" % count)
+    old_key = 'const-string v8, "products_csv_url"'
+    if old_key not in text:
+        raise SystemExit("remote config key not found")
+    text = text.replace(old_key, 'const-string v8, "products_csv_url_local"', 1)
+    PRODUCT_VIEW_MODEL.write_text(text, encoding="utf-8")
+    print("patched", PRODUCT_VIEW_MODEL, "blocks:", count)
 
 
 def main():
@@ -106,6 +137,8 @@ def main():
     MANIFEST.write_text(manifest, encoding="utf-8")
 
     activity = MAIN_ACTIVITY.read_text(encoding="utf-8")
+    patch_product_import()
+
     if "com/oregonliquoralert/support/AppStart;" in activity:
         print("start hook already present")
     else:

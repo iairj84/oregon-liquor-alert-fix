@@ -243,7 +243,7 @@
 
     iget-object v3, v14, Lc7/c0;->j:Lv6/c;
 
-    const-string v8, "products_csv_url"
+    const-string v8, "products_csv_url_local"
 
     iget-object v3, v3, Lv6/c;->f:Lw6/j;
 
@@ -329,11 +329,7 @@
     :cond_6
     invoke-static {v11, v9}, Lr5/w3;->q(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {v11}, Landroid/content/Context;->getAssets()Landroid/content/res/AssetManager;
-
-    move-result-object v0
-
-    invoke-virtual {v0, v15}, Landroid/content/res/AssetManager;->open(Ljava/lang/String;)Ljava/io/InputStream;
+    invoke-static {v11}, Lcom/oregonliquoralert/support/ProductRefresh;->open(Landroid/content/Context;)Ljava/io/InputStream;
 
     move-result-object v0
 
@@ -375,11 +371,7 @@
 
     invoke-static {v11, v9}, Lr5/w3;->q(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {v11}, Landroid/content/Context;->getAssets()Landroid/content/res/AssetManager;
-
-    move-result-object v0
-
-    invoke-virtual {v0, v15}, Landroid/content/res/AssetManager;->open(Ljava/lang/String;)Ljava/io/InputStream;
+    invoke-static {v11}, Lcom/oregonliquoralert/support/ProductRefresh;->open(Landroid/content/Context;)Ljava/io/InputStream;
 
     move-result-object v0
 
@@ -390,11 +382,7 @@
     :cond_8
     invoke-static {v11, v9}, Lr5/w3;->q(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {v11}, Landroid/content/Context;->getAssets()Landroid/content/res/AssetManager;
-
-    move-result-object v0
-
-    invoke-virtual {v0, v15}, Landroid/content/res/AssetManager;->open(Ljava/lang/String;)Ljava/io/InputStream;
+    invoke-static {v11}, Lcom/oregonliquoralert/support/ProductRefresh;->open(Landroid/content/Context;)Ljava/io/InputStream;
 
     move-result-object v0
 
