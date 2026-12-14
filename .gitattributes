@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.smali -text
+*.csv -text
+*.apk binary
+*.jar binary
+*.png binary
+*.webp binary

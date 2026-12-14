@@ -1,0 +1,62 @@
+.class public final synthetic Lr5/v0;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+# interfaces
+.implements Lr5/v3;
+
+
+# static fields
+.field public static final synthetic a:Lr5/v0;
+
+
+# direct methods
+.method static synthetic constructor <clinit>()V
+    .locals 1
+
+    new-instance v0, Lr5/v0;
+
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+
+    sput-object v0, Lr5/v0;->a:Lr5/v0;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final a()Ljava/lang/Object;
+    .locals 2
+
+    sget-object v0, Lr5/w;->a:Ljava/util/List;
+
+    sget-object v0, Lcom/google/android/gms/internal/measurement/t9;->s:Lcom/google/android/gms/internal/measurement/t9;
+
+    invoke-virtual {v0}, Lcom/google/android/gms/internal/measurement/t9;->get()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/google/android/gms/internal/measurement/w9;
+
+    check-cast v0, Lcom/google/android/gms/internal/measurement/v9;
+
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    sget-object v0, Lcom/google/android/gms/internal/measurement/v9;->b:Lcom/google/android/gms/internal/measurement/t4;
+
+    invoke-virtual {v0}, Lcom/google/android/gms/internal/measurement/o4;->a()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/Double;
+
+    invoke-virtual {v0}, Ljava/lang/Double;->doubleValue()D
+
+    move-result-wide v0
+
+    invoke-static {v0, v1}, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;
+
+    move-result-object v0
+
+    return-object v0
+.end method

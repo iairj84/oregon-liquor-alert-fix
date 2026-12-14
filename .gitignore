@@ -1,0 +1,28 @@
+# build output
+build/
+patch-classes/
+patch-dex/
+patch.jar
+classes2.dex
+
+# tool jars (download apktool yourself)
+deps/
+
+# reference decompile (jadx)
+src-java/
+
+# the rejected replacement app and its build files
+app/
+dist/
+gradle/
+gradlew
+gradlew.bat
+build.gradle.kts
+settings.gradle.kts
+gradle.properties
+local.properties
+
+# secrets and logs
+*.jks
+*.keystore
+*.log
