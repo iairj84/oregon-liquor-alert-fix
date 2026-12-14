@@ -27,3 +27,6 @@ local.properties
 *.jks
 *.keystore
 *.log
+
+# release binaries live in GitHub releases
+*.apk
