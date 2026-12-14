@@ -20,6 +20,10 @@ ANDROID_JAR="${ANDROID_JAR:-$SDK/platforms/android-35/android.jar}"
 APKTOOL_JAR="${APKTOOL_JAR:-deps/apktool.jar}"
 KEYSTORE="${KEYSTORE:-oregonliquor-alert.jks}"
 KS_PASS="${KS_PASS:-}"
+if [ -z "$KS_PASS" ]; then
+  echo "error: set KS_PASS to the keystore and key password" >&2
+  exit 1
+fi
 
 rm -rf patch-classes patch-dex
 mkdir -p patch-classes patch-dex

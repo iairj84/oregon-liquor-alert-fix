@@ -49,9 +49,9 @@ You need a JDK, the Android SDK (build-tools 35.0.0, platform android-35),
 mkdir -p deps
 # put apktool_2.11.1.jar here as deps/apktool.jar
 keytool -genkeypair -keystore oregonliquor-alert.jks -alias release \
-  -storepass $KS_PASS -keypass $KS_PASS -keyalg RSA -keysize 2048 \
+  -storepass "$KS_PASS" -keypass "$KS_PASS" -keyalg RSA -keysize 2048 \
   -validity 10000 -dname "CN=Oregon Liquor Alert"
-ANDROID_SDK=/path/to/sdk ./build_patch.sh
+ANDROID_SDK=/path/to/sdk KS_PASS=yourpassword ./build_patch.sh
 ```
 
 The output is `build/patched-signed.apk`.
@@ -81,6 +81,11 @@ The patches inside `src-apktool` are small:
 
 - The app itself belongs to its original author. This repo only documents a
   local repair of a copy that is no longer on Google Play.
+- `src-apktool/res/values/strings.xml` holds the app author's Google/Firebase
+  client key, exactly as it was inside the published APK. It is a client key,
+  not a server secret, and only the author can change it. GitHub secret
+  scanning ignores that one file, see `.github/secret_scanning.yml`.
+- Keystore passwords are not stored in this repo. Set `KS_PASS` when you build.
 - The scan uses the app's own browser session. If a scan returns nothing, open
   the app and press **Scan Now** once.
 - A scan takes about 10 seconds per bottle, because a page must load.
