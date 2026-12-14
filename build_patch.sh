@@ -10,6 +10,7 @@
 #   ANDROID_JAR  android.jar (default: $ANDROID_SDK/platforms/android-35/android.jar)
 #   APKTOOL_JAR  apktool jar (default: deps/apktool.jar)
 #   KEYSTORE     signing keystore (default: oregonliquor-alert.jks)
+#   ALIAS        key alias inside the keystore (default: release)
 #   KS_PASS      keystore and key password (required, no default)
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -19,6 +20,7 @@ BT="${BUILD_TOOLS:-$SDK/build-tools/35.0.0}"
 ANDROID_JAR="${ANDROID_JAR:-$SDK/platforms/android-35/android.jar}"
 APKTOOL_JAR="${APKTOOL_JAR:-deps/apktool.jar}"
 KEYSTORE="${KEYSTORE:-oregonliquor-alert.jks}"
+ALIAS="${ALIAS:-release}"
 KS_PASS="${KS_PASS:-}"
 if [ -z "$KS_PASS" ]; then
   echo "error: set KS_PASS to the keystore and key password" >&2
@@ -52,7 +54,7 @@ rm -f classes2.dex
 "$BT/zipalign.exe" -f -p 4 build/patched-withdex.apk build/patched-aligned.apk
 "$BT/apksigner.bat" sign --ks "$KEYSTORE" \
   --ks-pass "pass:$KS_PASS" --key-pass "pass:$KS_PASS" \
-  --ks-key-alias $ALIAS \
+  --ks-key-alias "$ALIAS" \
   --out build/patched-signed.apk build/patched-aligned.apk
 "$BT/apksigner.bat" verify build/patched-signed.apk
 echo "built build/patched-signed.apk"

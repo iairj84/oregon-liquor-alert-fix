@@ -86,6 +86,7 @@ The patches inside `src-apktool` are small:
   not a server secret, and only the author can change it. GitHub secret
   scanning ignores that one file, see `.github/secret_scanning.yml`.
 - Keystore passwords are not stored in this repo. Set `KS_PASS` when you build.
+  The key alias is `release` by default; set `ALIAS` to use another one.
 - The scan uses the app's own browser session. If a scan returns nothing, open
   the app and press **Scan Now** once.
 - A scan takes about 10 seconds per bottle, because a page must load.
