@@ -13,6 +13,7 @@ src-java/
 
 # the rejected replacement app and its build files
 app/
+.gradle/
 dist/
 gradle/
 gradlew
